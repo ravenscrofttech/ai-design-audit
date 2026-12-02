@@ -256,7 +256,7 @@
     var g = gaps();
     if (!g.length) { h.textContent = "Mark a gap in step 3 and a suggestion will appear here."; return; }
     var first = g[0];
-    h.appendChild(document.createTextNode("Your first gap is " + first.p.name.toLowerCase() + " in " + A.bands[first.i] + ". Try one small change, then look at student work together. For example: "));
+    h.appendChild(document.createTextNode("Your first gap is " + first.p.name + " in " + A.bands[first.i] + ". Try one small change, then look at student work together. For example: "));
     h.appendChild(document.createTextNode(first.p.ex[first.i] + " "));
     var b = el("button", { type: "button", text: "Use this" });
     b.addEventListener("click", function () {
@@ -271,11 +271,13 @@
     var vals = A.dimensions.map(function (d) { return S.posture[d.id]; }).filter(function (v) { return v !== null && v !== undefined; });
     if (!vals.length) return null;
     var avg = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
-    var name = avg < 0.75 ? "Getting started" : avg < 1.67 ? "Explorer" : avg < 2.5 ? "Evolver" : "Trailblazer";
+    var name = avg < 0.75 ? "Getting Started" : avg < 1.67 ? "Explorer" : avg < 2.5 ? "Evolver" : "Trailblazer";
     return { avg: avg, name: name, n: vals.length };
   }
   // position on a 3-band tape: level 1 → centre of band 1, etc. Level 0 sits at the left edge.
   function pos(v) { return v <= 0 ? 2 : ((v - 0.5) / 3) * 100; }
+
+  function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
 
   function renderResults() {
     var R = $("resultsBody"); R.textContent = "";
@@ -286,7 +288,7 @@
     if (ps) {
       verdict.appendChild(document.createTextNode(who + " reads as "));
       verdict.appendChild(el("strong", { text: ps.name }));
-      verdict.appendChild(document.createTextNode(" overall, averaging " + ps.avg.toFixed(1) + " on a 0–3 scale across " + ps.n + " of " + A.dimensions.length + " dimensions."));
+      verdict.appendChild(document.createTextNode(" overall, with an average of " + ps.avg.toFixed(1) + " on a 0–3 scale across " + ps.n + " of " + A.dimensions.length + " dimensions."));
     } else {
       verdict.textContent = "Place your school on at least one dimension in step 2 to see your posture.";
     }
@@ -319,8 +321,8 @@
       var ul = el("ul");
       named.forEach(function (a) {
         var o = A.options.find(function (x) { return x.id === a.option; });
-        var how = a.deliberate === "yes" ? "chosen on purpose" : a.deliberate === "no" ? "landed there by default" : "intent not marked";
-        ul.appendChild(el("li", { text: (a.name || "Unnamed assignment") + ": " + o.name.charAt(0).toLowerCase() + o.name.slice(1) + ", " + how + "." }));
+        var how = a.deliberate === "yes" ? "chosen on purpose" : a.deliberate === "no" ? "by default" : "intent not marked";
+        ul.appendChild(el("li", { text: (a.name || "Unnamed assignment") + ": " + o.name + " (" + how + ")" }));
       });
       ab.appendChild(ul);
       var byDefault = named.filter(function (a) { return a.deliberate === "no"; }).length;
@@ -341,7 +343,7 @@
       var s = el("span"); s.style.width = (counts[k[0]] / total * 100) + "%"; s.style.background = k[1]; mix.appendChild(s);
     });
     cb.appendChild(mix);
-    cb.appendChild(el("p", { class: "mix-legend", text: counts.strong + " strengths, " + counts.emerging + " emerging, " + counts.gap + " gaps and " + counts.blank + " not sure, out of " + total + " cells" }));
+    cb.appendChild(el("p", { class: "mix-legend", text: plural(counts.strong, "strength") + ", " + counts.emerging + " emerging, " + plural(counts.gap, "gap") + " and " + counts.blank + " not sure, out of " + total + " cells" }));
     var g = gaps();
     if (g.length) {
       var gl = el("ul", { class: "gap-list" });

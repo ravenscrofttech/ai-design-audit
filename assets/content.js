@@ -16,25 +16,29 @@ window.AUDIT = {
   options: [
     {
       id: "impossible",
-      name: "Make AI use impossible",
+      name: "Make AI Use Impossible",
+      phrase: "make AI use impossible",
       short: "Impossible",
       desc: "In-class, device-free or supervised work, so AI cannot take part."
     },
     {
       id: "redesign",
-      name: "Redesign so AI won't help much",
+      name: "Redesign So AI Won't Help Much",
+      phrase: "redesign so AI won't help much",
       short: "Redesigned",
       desc: "Change the task to forms AI does poorly: oral defense, personal experience, local data, visible process."
     },
     {
       id: "boundaries",
-      name: "Allow AI within boundaries",
+      name: "Allow AI Within Boundaries",
+      phrase: "allow AI within boundaries",
       short: "Bounded",
       desc: "Students may use AI at defined moments, at a stated level, and say how they used it."
     },
     {
       id: "open",
-      name: "Allow open AI use",
+      name: "Allow Open AI Use",
+      phrase: "allow open AI use",
       short: "Open",
       desc: "No limit is set, whether by policy or by silence."
     }
@@ -51,7 +55,7 @@ window.AUDIT = {
   dimensions: [
     {
       id: "vision",
-      name: "Shared vision",
+      name: "Shared Vision",
       question: "Has the school said what it believes about AI and learning, and named the human capacities it wants to build?",
       note: "Teachers' readiness tracks their school's stage of AI planning, not just their own skill (Kim, 2025).",
       d: [
@@ -62,7 +66,7 @@ window.AUDIT = {
     },
     {
       id: "sequence",
-      name: "PreK–12 progression",
+      name: "PreK–12 Progression",
       question: "Do skills build deliberately from the youngest grades to graduation?",
       note: "A shared curriculum map is what lets leadership spread beyond a few champions (Dexter, 2011).",
       d: [
@@ -73,7 +77,7 @@ window.AUDIT = {
     },
     {
       id: "assessment",
-      name: "Assessment design",
+      name: "Assessment Design",
       question: "Have teachers redesigned work for a world where AI can produce answers?",
       note: "AI-text detectors are unreliable (Weber-Wulff et al., 2023), so detection can't carry the load.",
       d: [
@@ -84,7 +88,7 @@ window.AUDIT = {
     },
     {
       id: "guidance",
-      name: "Student clarity",
+      name: "Student Clarity",
       question: "Could most students tell you what AI use is allowed on the assignment in front of them?",
       note: "Only 19% of U.S. students say teachers guide them on using AI for coursework (Doss et al., 2025).",
       d: [
@@ -95,7 +99,7 @@ window.AUDIT = {
     },
     {
       id: "faculty",
-      name: "Faculty learning",
+      name: "Faculty Learning",
       question: "Is professional learning about AI sustained and tied to teachers' own courses?",
       note: "Effective AI professional learning is sustained, collaborative and experimental, not one-time (Marzano, 2026).",
       d: [
@@ -106,7 +110,7 @@ window.AUDIT = {
     },
     {
       id: "translation",
-      name: "Classroom translation",
+      name: "Classroom Translation",
       question: "Has what teachers learned shown up in what students actually do?",
       note: "Knowledge and access aren't enough; beliefs and culture decide whether practice changes (Ertmer & Ottenbreit-Leftwich, 2010).",
       d: [
@@ -117,7 +121,7 @@ window.AUDIT = {
     },
     {
       id: "leadership",
-      name: "Who leads the work",
+      name: "Who Leads the Work",
       question: "Is leadership for AI spread to the people closest to classrooms?",
       note: "Middle leaders such as department chairs are well placed to lead instructional change (Harris et al., 2019).",
       d: [
@@ -128,7 +132,7 @@ window.AUDIT = {
     },
     {
       id: "voice",
-      name: "Student and family voice",
+      name: "Student and Family Voice",
       question: "Are students and families part of the design, not just the audience?",
       note: "Students already use AI widely; asking them where they're unsure shows you where to start.",
       d: [
@@ -139,7 +143,7 @@ window.AUDIT = {
     },
     {
       id: "governance",
-      name: "Policy and tools",
+      name: "Policy and Tools",
       question: "Are policy, approved tools and data privacy settled and current?",
       note: "AI that takes actions raises new risks, such as prompt injection, that chatbot-era policies didn't anticipate (OWASP).",
       d: [
@@ -150,7 +154,7 @@ window.AUDIT = {
     },
     {
       id: "evidence",
-      name: "Evidence of impact",
+      name: "Evidence of Impact",
       question: "Would you know if this work were succeeding?",
       note: "Teachers' beliefs tend to change after they see evidence of improved student learning (Guskey, 2002).",
       d: [
@@ -173,7 +177,7 @@ window.AUDIT = {
   pillars: [
     {
       id: "inquiry",
-      name: "Inquiry and framing",
+      name: "Inquiry & Framing",
       def: "Knowing how to ask, not just what to ask, and knowing when AI is the right tool and when it isn't.",
       ex: [
         "Students dictate a question to an AI tool with the teacher as scribe, then discuss: was that a clear question? How could we make it better?",
@@ -184,7 +188,7 @@ window.AUDIT = {
     },
     {
       id: "discernment",
-      name: "Critical discernment",
+      name: "Critical Discernment",
       def: "Interrogating AI output the way a skilled researcher interrogates any source. Verification is the default, not the exception.",
       ex: [
         "Good detectives: after a read-aloud, students compare an AI version of the same topic and find one thing they want to check.",
@@ -195,7 +199,7 @@ window.AUDIT = {
     },
     {
       id: "synthesis",
-      name: "Creative synthesis",
+      name: "Creative Synthesis",
       def: "Going beyond the competent first draft, so the final work carries genuine thinking and a personal voice.",
       ex: [
         "AI offers three story ideas; each student picks one and adds something the AI didn't think of. That's the part only you could write.",
@@ -206,7 +210,7 @@ window.AUDIT = {
     },
     {
       id: "ethics",
-      name: "Ethical agency",
+      name: "Ethical Agency",
       def: "Being honest about AI's role in your work, and asking who benefits, who is harmed and who is left out.",
       ex: [
         "The teacher models: I used an AI tool to help make this. Here's what it did, and here's what I added. Students practice the same words.",
